@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="pt-AO" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOVEPA – Assessoria e Consultoria Jurídica</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: '#c5a059',
+                        'gold-dark': '#a38243',
+                    },
+                    letterSpacing: {
+                        widest: '0.2em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilos Customizados */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #000;
+            background-color: #fff;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animação Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+
+        /* Animação de Fade In ao fazer Scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Transição suave de imagem (Grayscale) */
+        .grayscale-hover {
+            filter: grayscale(100%);
+            transition: filter 0.7s ease;
+        }
+        .group:hover .grayscale-hover {
+            filter: grayscale(0%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+    <!-- Navegação -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 border-b border-transparent py-6 bg-white/95 backdrop-blur-sm">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="flex justify-between items-center">
+                <a href="#" class="group flex flex-col items-start">
+                    <span class="font-serif font-bold text-2xl md:text-3xl tracking-tight leading-none group-hover:opacity-70 transition-opacity">
+                        JOVEPA
+                    </span>
+                    <span class="text-[10px] md:text-xs uppercase tracking-widest text-gray-500 mt-1 group-hover:text-black transition-colors">
+                        Assessoria & Consultoria
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#sobre" class="text-xs font-medium uppercase tracking-widest hover:text-gold transition-colors relative group">
+                        A Firma
+                        <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#areas" class="text-xs font-medium uppercase tracking-widest hover:text-gold transition-colors relative group">
+                        Áreas de Atuação
+                        <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#equipa" class="text-xs font-medium uppercase tracking-widest hover:text-gold transition-colors relative group">
+                        Equipa
+                        <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#artigos" class="text-xs font-medium uppercase tracking-widest hover:text-gold transition-colors relative group">
+                        Artigos
+                        <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contacto" class="ml-4 px-6 py-2 border border-black text-xs uppercase tracking-widest hover:bg-black hover:text-white transition-all duration-300">
+                        Agendar
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 hover:bg-gray-100 transition-colors">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Overlay Menu Mobile -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col pt-24 px-8">
+            <button id="close-menu-btn" class="absolute top-6 right-6 p-2">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="flex flex-col space-y-6">
+                <a href="#sobre" class="mobile-link text-2xl font-serif font-medium hover:text-gold border-b border-gray-100 pb-4">A Firma</a>
+                <a href="#areas" class="mobile-link text-2xl font-serif font-medium hover:text-gold border-b border-gray-100 pb-4">Áreas de Atuação</a>
+                <a href="#equipa" class="mobile-link text-2xl font-serif font-medium hover:text-gold border-b border-gray-100 pb-4">Equipa</a>
+                <a href="#artigos" class="mobile-link text-2xl font-serif font-medium hover:text-gold border-b border-gray-100 pb-4">Artigos</a>
+                <a href="#contacto" class="mobile-link mt-8 bg-black text-white text-center py-4 text-sm uppercase tracking-widest hover:bg-gold transition-colors">Agende uma Consulta</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center bg-black overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-60">
+            <img 
+                src="AdobeStock_269343945-1.JPeg" 
+                alt="Law Office Architecture" 
+                class="w-full h-full object-cover grayscale scale-105"
+                referrerpolicy="no-referrer"
+            />
+        </div>
+        
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent z-10"></div>
+
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 relative z-20 w-full pt-20">
+            <div class="max-w-5xl fade-in-section">
+                <h2 class="text-gold text-sm md:text-base uppercase tracking-[0.3em] mb-6 font-medium">
+                   A Segurança jurídica que o seu negócio precisa começa aqui.
+                </h2>
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-serif font-medium text-white leading-[0.9] mb-12 tracking-tighter">
+                    Estratégia <br/>
+                    <span class="italic text-gray-400">Definitiva.</span>
+                </h1>
+
+                <div class="flex flex-col sm:flex-row gap-6 items-start">
+                    <a href="#contacto" class="group bg-gold text-black px-10 py-5 text-sm uppercase tracking-widest hover:bg-white transition-all duration-300 flex items-center justify-center gap-3">
+                        Agendar Consulta <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <div class="h-[1px] w-20 bg-white/30 self-center hidden sm:block"></div>
+                    <p class="text-gray-300 max-w-md text-sm leading-relaxed font-light">
+                        Transformamos complexidade em clareza. Assessoria jurídica de alto nível para quem exige resultados em Angola.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 text-white/50 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-[10px] uppercase tracking-widest">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-white/50 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="bg-gold text-black py-4 overflow-hidden flex whitespace-nowrap">
+        <div class="flex space-x-12 text-sm font-bold uppercase tracking-widest animate-marquee">
+            <div class="flex items-center space-x-12">
+                <span>Excelência Jurídica</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Rigor Técnico</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Foco em Resultados</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Confidencialidade</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Excelência Jurídica</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Rigor Técnico</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Foco em Resultados</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Confidencialidade</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Excelência Jurídica</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Rigor Técnico</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Foco em Resultados</span><span class="w-2 h-2 bg-black rounded-full"></span>
+                <span>Confidencialidade</span><span class="w-2 h-2 bg-black rounded-full"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-32 bg-white relative">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="fade-in-section">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-gold mb-8">Sobre a JOVEPA</h2>
+                    <p class="text-4xl md:text-5xl font-serif leading-tight text-black mb-8">
+                        "Não somos apenas advogados. Somos parceiros estratégicos."
+                    </p>
+                    <div class="space-y-6 text-gray-600 leading-relaxed text-lg font-light">
+                        <p>
+                            A JOVEPA destaca-se pelo rigor técnico e pela abordagem personalizada. Num mercado em constante evolução, oferecemos a estabilidade legal necessária para que possa focar no que realmente importa: o seu sucesso.
+                        </p>
+                        <p>
+                            Com atuação estratégica, ajudamos nossos clientes a prevenir riscos, resolver conflitos e estruturar operações complexas com total segurança jurídica.
+                        </p>
+                    </div>
+                    <div class="mt-10">
+                        <a href="#equipa" class="inline-flex items-center text-sm font-bold uppercase tracking-widest text-black border-b border-black pb-1 hover:text-gold hover:border-gold transition-colors group">
+                            Conheça a Equipa <i data-lucide="arrow-right" class="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative h-[600px] bg-gray-100 overflow-hidden fade-in-section group">
+                    <img 
+                        src="depositphotos_687914768-stock-photo-business-lawyers-discussing-contract-papers.jpg" 
+                        alt="Business lawyers discussing contract papers"
+                        class="w-full h-full object-cover grayscale-hover"
+                        referrerpolicy="no-referrer"
+                        width="253" height="380"/>
+                    <div class="absolute bottom-0 left-0 bg-white p-8 max-w-xs">
+                        <p class="font-serif text-2xl italic">"Confiança é a base de qualquer relação jurídica."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-24 bg-[#111] text-white">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="flex flex-col items-start border-l border-white/20 pl-6 fade-in-section">
+                    <span class="text-5xl md:text-6xl font-serif text-gold mb-2">10+</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Anos de Experiência</span>
+                </div>
+                <div class="flex flex-col items-start border-l border-white/20 pl-6 fade-in-section" style="transition-delay: 100ms;">
+                    <span class="text-5xl md:text-6xl font-serif text-gold mb-2">100%</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Compromisso Ético</span>
+                </div>
+                <div class="flex flex-col items-start border-l border-white/20 pl-6 fade-in-section" style="transition-delay: 200ms;">
+                    <span class="text-5xl md:text-6xl font-serif text-gold mb-2">24/7</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Disponibilidade</span>
+                </div>
+                <div class="flex flex-col items-start border-l border-white/20 pl-6 fade-in-section" style="transition-delay: 300ms;">
+                    <span class="text-5xl md:text-6xl font-serif text-gold mb-2">AO</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Atuação Nacional</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Areas -->
+    <section id="areas" class="bg-[#f8f8f8] py-32">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 fade-in-section">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-gold mb-4">Expertise</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif text-black">Áreas de Atuação</h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 border-t border-gray-300">
+                <!-- Area 1 -->
+                <div class="group relative grid grid-cols-1 md:grid-cols-12 gap-8 py-12 border-b border-gray-300 hover:bg-white transition-all duration-500 items-center px-4 md:px-8 cursor-pointer fade-in-section">
+                    <div class="md:col-span-1 text-gray-400 font-mono text-sm group-hover:text-gold transition-colors">01</div>
+                    <div class="md:col-span-4">
+                        <h4 class="text-3xl font-serif text-black group-hover:translate-x-2 transition-transform duration-500">Direito do Trabalho</h4>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-gray-500 group-hover:text-gray-800 transition-colors font-light text-lg">Rescisões, negociações coletivas e compliance laboral.</p>
+                    </div>
+                    <div class="md:col-span-1 flex justify-end">
+                        <div class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center group-hover:border-gold group-hover:bg-gold group-hover:text-white transition-all">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area 2 -->
+                <div class="group relative grid grid-cols-1 md:grid-cols-12 gap-8 py-12 border-b border-gray-300 hover:bg-white transition-all duration-500 items-center px-4 md:px-8 cursor-pointer fade-in-section">
+                    <div class="md:col-span-1 text-gray-400 font-mono text-sm group-hover:text-gold transition-colors">02</div>
+                    <div class="md:col-span-4">
+                        <h4 class="text-3xl font-serif text-black group-hover:translate-x-2 transition-transform duration-500">Direito Civil & Contratos</h4>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-gray-500 group-hover:text-gray-800 transition-colors font-light text-lg">Responsabilidade civil, gestão de património e contencioso.</p>
+                    </div>
+                    <div class="md:col-span-1 flex justify-end">
+                        <div class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center group-hover:border-gold group-hover:bg-gold group-hover:text-white transition-all">
+                            <i data-lucide="scale" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area 3 -->
+                <div class="group relative grid grid-cols-1 md:grid-cols-12 gap-8 py-12 border-b border-gray-300 hover:bg-white transition-all duration-500 items-center px-4 md:px-8 cursor-pointer fade-in-section">
+                    <div class="md:col-span-1 text-gray-400 font-mono text-sm group-hover:text-gold transition-colors">03</div>
+                    <div class="md:col-span-4">
+                        <h4 class="text-3xl font-serif text-black group-hover:translate-x-2 transition-transform duration-500">Direito Empresarial</h4>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-gray-500 group-hover:text-gray-800 transition-colors font-light text-lg">Constituição de sociedades, fusões e governança corporativa.</p>
+                    </div>
+                    <div class="md:col-span-1 flex justify-end">
+                        <div class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center group-hover:border-gold group-hover:bg-gold group-hover:text-white transition-all">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area 4 -->
+                <div class="group relative grid grid-cols-1 md:grid-cols-12 gap-8 py-12 border-b border-gray-300 hover:bg-white transition-all duration-500 items-center px-4 md:px-8 cursor-pointer fade-in-section">
+                    <div class="md:col-span-1 text-gray-400 font-mono text-sm group-hover:text-gold transition-colors">04</div>
+                    <div class="md:col-span-4">
+                        <h4 class="text-3xl font-serif text-black group-hover:translate-x-2 transition-transform duration-500">Consultoria Estratégica</h4>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-gray-500 group-hover:text-gray-800 transition-colors font-light text-lg">Análise de risco, pareceres e planeamento preventivo.</p>
+                    </div>
+                    <div class="md:col-span-1 flex justify-end">
+                        <div class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center group-hover:border-gold group-hover:bg-gold group-hover:text-white transition-all">
+                            <i data-lucide="shield" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="equipa" class="bg-white py-32">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <h2 class="text-xs font-bold uppercase tracking-widest text-gold mb-4">Nossa Equipa</h2>
+            <h3 class="text-4xl md:text-5xl font-serif text-black">Profissionais Dedicados</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Member 1 -->
+                <div class="group fade-in-section">
+                    <div class="aspect-[3/4] bg-gray-100 relative overflow-hidden mb-6">
+                        <img 
+                            src="/Gemini_Generated_Image_j9omeoj9omeoj9om.PNG"
+                            alt="Dr. José Veríssimo Paulino" 
+                            class="w-full h-full object-cover grayscale-hover"
+                            referrerpolicy="no-referrer"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            width="4608" height="3456"/>
+                        <div class="hidden absolute inset-0 flex items-center justify-center bg-gray-200">
+                            <i data-lucide="user" class="w-16 h-16 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div class="border-t border-black pt-6">
+                        <h3 class="text-2xl font-serif text-black mb-2 group-hover:text-gold transition-colors">Dr. José Veríssimo Paulino</h3>
+                        <p class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Advogado / Consultor Jurídico</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Especialista em Direito Empresarial e Trabalho. Profissional com experiência na assessoria jurídica a empresas e resolução de conflitos legais.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="group fade-in-section" style="transition-delay: 100ms;">
+                    <div class="aspect-[3/4] bg-gray-100 relative overflow-hidden mb-6">
+                        <img
+                                alt="Mauro Miguel"
+                                class="w-full h-full object-cover grayscale-hover"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                referrerpolicy="no-referrer"
+                                src="Gemini_Generated_Image_md5qcbmd5qcbmd5q.PNG"
+                        />
+                        <div class="hidden absolute inset-0 flex items-center justify-center bg-gray-200">
+                            <i data-lucide="user" class="w-16 h-16 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div class="border-t border-black pt-6">
+                        <h3 class="text-2xl font-serif text-black mb-2 group-hover:text-gold transition-colors">Mauro Miguel</h3>
+                        <p class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Assistente Social</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Profissional dedicado ao apoio social e comunitário, garantindo que a justiça seja acessível e compreensível para todos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Placeholder -->
+                <div class="group flex flex-col h-full fade-in-section" style="transition-delay: 200ms;">
+                    <div class="aspect-[3/4] bg-gray-50 border border-dashed border-gray-300 flex items-center justify-center mb-6">
+                        <i data-lucide="user" class="w-8 h-8 text-gray-300"></i>
+                    </div>
+                    <div class="border-t border-gray-200 pt-6 mt-auto">
+                        <h3 class="text-xl font-serif text-gray-400 mb-2">Junte-se à Equipa</h3>
+                        <p class="text-gray-500 text-sm">Estamos sempre à procura de novos talentos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artigos Section -->
+    <section id="artigos" class="py-32 bg-white border-t border-gray-100">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="fade-in-section mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-gold mb-4">Conhecimento</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-black">Artigos Jurídicos</h3>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Sidebar -->
+                <div class="lg:w-1/4">
+                    <div class="sticky top-32 bg-gray-50 p-8 border border-gray-100">
+                        <h4 class="font-serif text-xl mb-6 text-black">Tópicos</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#artigo1" class="text-gray-600 hover:text-gold transition-colors text-sm">Salário em atraso</a></li>
+                            <li><a href="#artigo2" class="text-gray-600 hover:text-gold transition-colors text-sm">Rescisão de contrato</a></li>
+                            <li><a href="#artigo3" class="text-gray-600 hover:text-gold transition-colors text-sm">Trabalhador despedido</a></li>
+                            <li><a href="#artigo4" class="text-gray-600 hover:text-gold transition-colors text-sm">Reclamação na Segurança Social</a></li>
+                            <li><a href="#artigo5" class="text-gray-600 hover:text-gold transition-colors text-sm">Visto de estudante Portugal</a></li>
+                            <li><a href="#artigo6" class="text-gray-600 hover:text-gold transition-colors text-sm">Cláusulas de contrato</a></li>
+                            <li><a href="#artigo7" class="text-gray-600 hover:text-gold transition-colors text-sm">Horas extras e folgas</a></li>
+                            <li><a href="#artigo8" class="text-gray-600 hover:text-gold transition-colors text-sm">Rescisão por mútuo acordo</a></li>
+                            <li><a href="#artigo9" class="text-gray-600 hover:text-gold transition-colors text-sm">Abertura de empresa</a></li>
+                            <li><a href="#artigo10" class="text-gray-600 hover:text-gold transition-colors text-sm">Proteção contra fraude</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="lg:w-3/4 space-y-16">
+                    <!-- Artigo 1 -->
+                    <div id="artigo1" class="fade-in-section scroll-mt-32">
+                        <h3 class="text-3xl font-serif text-black mb-4">Salário em atraso em Angola</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Se o seu salário não foi pago no prazo, a lei protege o trabalhador. Aqui mostramos como agir legalmente e resolver o problema.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Direito a receber salário integral</li>
+                            <li>Reclamação administrativa ou judicial</li>
+                            <li>Guardar contratos e comprovativos</li>
+                        </ul>
+                        <div class="bg-gray-50 border-l-4 border-gold p-6 mb-8">
+                            <h4 class="font-bold text-black mb-4">Modelo de carta de reclamação</h4>
+                            <pre class="text-sm text-gray-600 whitespace-pre-wrap font-sans">
+[Seu nome]
+[Cargo / função]
+[Empresa]
+[Data]
+
+Assunto: Reclamação de salário em atraso
+
+Prezados,
+Solicito o pagamento referente ao salário do mês de [mês/ano], que ainda não foi efetuado. Solicito que a situação seja regularizada até [data].
+
+Atenciosamente,
+[Assinatura]
+                            </pre>
+                        </div>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+
+                    <!-- Artigo 2 -->
+                    <div id="artigo2" class="fade-in-section scroll-mt-32 pt-16 border-t border-gray-100">
+                        <h3 class="text-3xl font-serif text-black mb-4">Como rescindir contrato de trabalho sem prejuízo</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Aprenda a encerrar um contrato de trabalho de forma segura, preservando seus direitos.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Diferença entre iniciativa do trabalhador e do empregador</li>
+                            <li>Documentos necessários</li>
+                            <li>Passo a passo legal</li>
+                        </ul>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+
+                    <!-- Artigo 3 -->
+                    <div id="artigo3" class="fade-in-section scroll-mt-32 pt-16 border-t border-gray-100">
+                        <h3 class="text-3xl font-serif text-black mb-4">Direitos do trabalhador despedido</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Conheça os direitos de quem foi despedido, incluindo aviso prévio, indemnizações e recursos legais.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Receber aviso prévio ou compensação</li>
+                            <li>Indemnizações legais</li>
+                            <li>Recursos em caso de despedimento irregular</li>
+                        </ul>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+
+                    <!-- Artigo 4 -->
+                    <div id="artigo4" class="fade-in-section scroll-mt-32 pt-16 border-t border-gray-100">
+                        <h3 class="text-3xl font-serif text-black mb-4">Como reclamar na Segurança Social das FAA</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Saiba como registrar reclamações e obter direitos junto à Segurança Social das Forças Armadas Angolanas.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Prazo de reclamação</li>
+                            <li>Documentos necessários</li>
+                            <li>Como acelerar processos</li>
+                        </ul>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+
+                    <!-- Artigo 5 -->
+                    <div id="artigo5" class="fade-in-section scroll-mt-32 pt-16 border-t border-gray-100">
+                        <h3 class="text-3xl font-serif text-black mb-4">Documentos para visto de estudante em Portugal</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Lista completa de documentos e passos para solicitar visto de estudante sem erros.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Documentos atualizados</li>
+                            <li>Passo a passo legal</li>
+                            <li>Dicas para evitar recusas</li>
+                        </ul>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+
+                    <!-- Artigo 6 -->
+                    <div id="artigo6" class="fade-in-section scroll-mt-32 pt-16 border-t border-gray-100">
+                        <h3 class="text-3xl font-serif text-black mb-4">Contrato de trabalho: cláusulas que todos devem verificar</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Saiba quais cláusulas analisar antes de assinar qualquer contrato.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Salário e jornada de trabalho</li>
+                            <li>Benefícios e direitos</li>
+                            <li>Cláusulas abusivas</li>
+                        </ul>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+
+                    <!-- Artigo 7 -->
+                    <div id="artigo7" class="fade-in-section scroll-mt-32 pt-16 border-t border-gray-100">
+                        <h3 class="text-3xl font-serif text-black mb-4">Direitos do trabalhador em horas extras e folgas</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Aprenda a calcular horas extras e folgas de acordo com a lei angolana.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Cálculo de horas extras</li>
+                            <li>Direito a descanso semanal</li>
+                            <li>Reclamação formal em caso de irregularidade</li>
+                        </ul>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+
+                    <!-- Artigo 8 -->
+                    <div id="artigo8" class="fade-in-section scroll-mt-32 pt-16 border-t border-gray-100">
+                        <h3 class="text-3xl font-serif text-black mb-4">Como formalizar rescisão de contrato por mútuo acordo</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Encerramento consensual de contrato preservando direitos.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Modelo de contrato</li>
+                            <li>Direitos de cada parte</li>
+                            <li>Procedimento legal correto</li>
+                        </ul>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+
+                    <!-- Artigo 9 -->
+                    <div id="artigo9" class="fade-in-section scroll-mt-32 pt-16 border-t border-gray-100">
+                        <h3 class="text-3xl font-serif text-black mb-4">Passo a passo para abertura de empresa em Angola</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Processos, documentos e prazos para abrir sua empresa de forma legal e segura.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Tipos de empresa</li>
+                            <li>Documentos necessários</li>
+                            <li>Prazos legais</li>
+                        </ul>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+
+                    <!-- Artigo 10 -->
+                    <div id="artigo10" class="fade-in-section scroll-mt-32 pt-16 border-t border-gray-100">
+                        <h3 class="text-3xl font-serif text-black mb-4">Como proteger-se de fraude em contratos</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Identifique cláusulas suspeitas e consulte um advogado antes de assinar.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-8 space-y-2">
+                            <li>Cláusulas suspeitas a evitar</li>
+                            <li>Consultar advogado antes de assinar</li>
+                            <li>Recursos legais em caso de fraude</li>
+                        </ul>
+                        <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 font-bold rounded hover:bg-[#1ebe5d] transition-colors">
+                            Fale com um consultor agora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-32 bg-[#f8f8f8]">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div class="fade-in-section">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-gold mb-8">Contacto</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif text-black mb-8">Entre em Contacto</h3>
+                    <p class="text-gray-600 text-lg mb-12">
+                        Estamos prontos para ouvir o seu caso e oferecer a melhor solução.
+                    </p>
+
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white border border-gray-200 flex items-center justify-center text-gold shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black mb-1">Localização</h4>
+                                <p class="text-gray-600">Talatona Matº135<br/>Luanda, Angola</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white border border-gray-200 flex items-center justify-center text-gold shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black mb-1">Telefone</h4>
+                                <p class="text-gray-600">+244 923 487 815</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white border border-gray-200 flex items-center justify-center text-gold shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black mb-1">Email</h4>
+                                <p class="text-gray-600">thevaresdaressureicao71@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 shadow-sm border border-gray-100 fade-in-section">
+                    <form class="space-y-6" onsubmit="event.preventDefault();">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Nome Completo</label>
+                            <input type="text" class="w-full px-4 py-3 bg-gray-50 border-b border-gray-300 focus:border-gold outline-none transition-colors" placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 bg-gray-50 border-b border-gray-300 focus:border-gold outline-none transition-colors" placeholder="seu@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Mensagem</label>
+                            <textarea rows="4" class="w-full px-4 py-3 bg-gray-50 border-b border-gray-300 focus:border-gold outline-none transition-colors" placeholder="Como podemos ajudar?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-black text-white py-4 text-sm uppercase tracking-widest hover:bg-gold transition-colors duration-300">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white pt-24 pb-12">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 border-b border-white/10 pb-16">
+                <div class="md:col-span-4 space-y-8">
+                    <div>
+                        <h2 class="font-serif text-3xl md:text-4xl mb-2">JOVEPA</h2>
+                        <p class="text-xs uppercase tracking-widest text-gray-400">Legal Consultancy</p>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                        Transformamos desafios legais em decisões seguras com rigor técnico e confidencialidade.
+                    </p>
+                </div>
+                <div class="md:col-span-2 md:col-start-7">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-gold mb-6">Firma</h3>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Nós</a></li>
+                        <li><a href="#equipa" class="hover:text-white transition-colors">Equipa</a></li>
+                        <li><a href="#artigos" class="hover:text-white transition-colors">Artigos</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-gold mb-6">Prática</h3>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#areas" class="hover:text-white transition-colors">Direito Empresarial</a></li>
+                        <li><a href="#areas" class="hover:text-white transition-colors">Direito do Trabalho</a></li>
+                        <li><a href="#areas" class="hover:text-white transition-colors">Direito Civil</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-gold mb-6">Contacto</h3>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li>Luanda, Angola</li>
+                        <li>+244 923 487 815</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 uppercase tracking-wider">
+                <p>&copy; 2024 JOVEPA. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/244923487815" target="_blank" rel="noopener noreferrer" class="fixed bottom-8 right-8 bg-[#25D366] text-white p-4 shadow-2xl hover:bg-[#128C7E] transition-all hover:scale-105 z-50 flex items-center justify-center rounded-full">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar Ícones Lucide
+        lucide.createIcons();
+
+        // Lógica do Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Efeito de Scroll na Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-4', 'shadow-sm');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.add('py-6');
+                navbar.classList.remove('py-4', 'shadow-sm');
+            }
+        });
+
+        // Intersection Observer para as animações de Fade In
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
